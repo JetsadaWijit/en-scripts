@@ -1,520 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suvarnabhumi Seamless Flow — Project Presentation</title>
-  
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Inter & JetBrains Mono for aviation/terminal telemetry aesthetic -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            void: '#0b0f19',
-            surface: '#131a2a',
-            elevated: '#182136',
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สคริปต์นำเสนอ - ส่วนพัฒนาระบบข้อมูลยา</title>
   <style>
-    /* Custom Modern Dark-Mode & Glassmorphism Enhancements */
-    :root {
-      --bg-void: #0b0f19;
-      --bg-card: rgba(19, 26, 42, 0.78);
-      --border-subtle: rgba(148, 163, 184, 0.14);
-      --accent-cyan: #38bdf8;
-      --accent-amber: #fbbf24;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 5rem;
-      background-color: var(--bg-void);
-      color: #f1f5f9;
-    }
-
     body {
-      background-color: var(--bg-void);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 88% 35%, rgba(251, 191, 36, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.07) 0%, transparent 50%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-      min-height: 100vh;
-      overflow-x: clip;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.7;
+      color: #1f2937;
+      background-color: #f3f4f6;
+      max-width: 850px;
+      margin: 2rem auto;
+      padding: 0 1rem;
     }
-
-    /* Elevated Glassmorphic Section Card */
-    .section-card {
-      position: relative;
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 1.25rem;
-      box-shadow:
-        0 10px 30px -10px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease,
-                  box-shadow 0.28s ease;
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
     }
-
-    @media (hover: hover) {
-      .section-card:hover {
-        transform: translateY(-3px);
-        border-color: rgba(56, 189, 248, 0.34);
-        box-shadow:
-          0 20px 40px -15px rgba(2, 6, 23, 0.8),
-          0 0 24px -6px rgba(56, 189, 248, 0.14),
-          inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-      }
-
-      /* Subtle Amber Variant on Hover for Problem / Alert Sections */
-      .section-card.accent-amber:hover {
-        border-color: rgba(251, 191, 36, 0.36);
-        box-shadow:
-          0 20px 40px -15px rgba(2, 6, 23, 0.8),
-          0 0 24px -6px rgba(251, 191, 36, 0.12),
-          inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-      }
-
-      /* Subtle Emerald Variant on Hover for Benefits Section */
-      .section-card.accent-emerald:hover {
-        border-color: rgba(52, 211, 153, 0.36);
-        box-shadow:
-          0 20px 40px -15px rgba(2, 6, 23, 0.8),
-          0 0 24px -6px rgba(52, 211, 153, 0.12),
-          inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-      }
+    h1 {
+      color: #111827;
+      font-size: 1.5rem;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 0.75rem;
+      margin-top: 0;
     }
-
-    /* Runway indicator stripe */
-    .runway-bar {
-      background: repeating-linear-gradient(
-        90deg,
-        rgba(56, 189, 248, 0.5) 0px,
-        rgba(56, 189, 248, 0.5) 14px,
-        transparent 14px,
-        transparent 24px
-      );
+    h2 {
+      color: #2563eb;
+      font-size: 1.25rem;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-
-    /* Hide scrollbar on horizontal mobile nav while keeping scrollability */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0b0f19;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
+    .action-cue {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
       border-radius: 9999px;
+      margin-bottom: 1rem;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
+    code {
+      background-color: #f1f5f9;
+      color: #db2777;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
     }
+    ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .badge-safe { background-color: #dcfce7; color: #166534; }
+    .badge-warning { background-color: #fef9c3; color: #854d0e; }
+    .badge-danger { background-color: #fee2e2; color: #991b1b; }
   </style>
 </head>
+<body>
 
-<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- ส่วนแนะนำตัว -->
+  <div class="card">
+    <h1>สคริปต์นำเสนอโปรเจกต์ (ส่วนพัฒนาระบบข้อมูลยา)</h1>
+    <p>
+      สวัสดีครับ ผม/ดิฉัน <strong>[ชื่อคนที่ 3]</strong> รับผิดชอบพัฒนาส่วน <strong>หน้าคลังข้อมูลยา</strong>, <strong>หน้ารายละเอียดยาเชิงลึก</strong> และ <strong>หน้าตรวจสอบปฏิกิริยาระหว่างยา</strong> รวมถึงการออกแบบ Responsive UI ด้วย <strong>Tailwind CSS</strong> และ <strong>DaisyUI</strong> ครับ
+    </p>
+  </div>
 
-  <!-- Top Minimal Airport Terminal Status Bar -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b0f19]/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-4xl flex-col gap-2.5 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3 sm:py-3.5 sm:px-6 lg:px-8">
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 text-sky-400 shadow-inner">
-          <!-- Aviation / Flow Icon -->
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
-          </svg>
-        </span>
-        <div class="min-w-0">
-          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">BKK // VTBS</span>
-          <p class="truncate text-xs font-medium text-slate-400">Suvarnabhumi Seamless Flow</p>
-        </div>
-      </div>
+  <!-- ส่วนที่ 1: หน้าแรก -->
+  <div class="card">
+    <div class="action-cue">🎬 สาธิตหน้าแรก: ค้นหาและกรองหมวดหมู่</div>
+    <h2>1. หน้าคลังข้อมูลยา (<code>client/src/pages/MedListPage.tsx</code>)</h2>
+    <p>
+      ในหน้าแรกโค้ดอยู่ที่ไฟล์ <code>client/src/pages/MedListPage.tsx</code> ครับ/ค่ะ การทำงานหลักๆ มีดังนี้:
+    </p>
+    <ul>
+      <li><strong>การดึงข้อมูล:</strong> เรียกใช้ Hook <code>useMedications()</code> เพื่อดึงรายการยาทั้ง 100 รายการมาจาก API</li>
+      <li><strong>การจัดการสถานะ (Loading & Error):</strong> ระหว่างรอโหลดจะแสดง <code>loading-spinner</code> และหากเชื่อมต่อไม่ได้จะแสดงข้อความแจ้งเตือนพร้อมปุ่มกดโหลดใหม่ (<code>refetch</code>)</li>
+      <li><strong>การค้นหาและกรองข้อมูล:</strong> ใช้ <code>useMemo</code> ในการคำนวณรายชื่อหมวดหมู่ทั้งหมด และกรองข้อมูลตามคำค้นหา (<code>name</code>, <code>genericName</code>, <code>brandName</code>), หมวดหมู่ที่เลือก และการเรียงลำดับ A-Z / Z-A แบบทันทีบนหน้าจอ</li>
+      <li><strong>การแสดงผล:</strong> ส่งข้อมูลไปแสดงผลเป็นการ์ดผ่านคอมโพเนนต์ <code>MedicationCard.tsx</code> ครับ</li>
+    </ul>
+  </div>
 
-      <!-- Quick Section Jump Pills -->
-      <nav aria-label="Section navigation" class="no-scrollbar -mx-4 flex items-center gap-1 overflow-x-auto px-4 font-mono text-xs sm:mx-0 sm:gap-1.5 sm:overflow-visible sm:px-0">
-        <a href="#sec-intro" class="shrink-0 rounded-lg px-2.5 py-1.5 text-slate-400 transition hover:bg-slate-800/80 hover:text-sky-300">01.Intro</a>
-        <a href="#sec-problem" class="shrink-0 rounded-lg px-2.5 py-1.5 text-slate-400 transition hover:bg-slate-800/80 hover:text-amber-300">02.Problem</a>
-        <a href="#sec-activities" class="shrink-0 rounded-lg px-2.5 py-1.5 text-slate-400 transition hover:bg-slate-800/80 hover:text-sky-300">03.Activities</a>
-        <a href="#sec-schedule" class="shrink-0 rounded-lg px-2.5 py-1.5 text-slate-400 transition hover:bg-slate-800/80 hover:text-sky-300">04.Schedule</a>
-        <a href="#sec-benefits" class="shrink-0 rounded-lg px-2.5 py-1.5 text-slate-400 transition hover:bg-slate-800/80 hover:text-emerald-300">05.Benefits</a>
-      </nav>
-    </div>
-  </header>
+  <!-- ส่วนที่ 2: หน้ารายละเอียดยา -->
+  <div class="card">
+    <div class="action-cue">🎬 คลิกเข้าหน้ารายละเอียดยา (เช่น Warfarin)</div>
+    <h2>2. หน้ารายละเอียดยาเชิงลึก (<code>client/src/pages/MedDetailPage.tsx</code>)</h2>
+    <p>
+      เมื่อกดปุ่มดูข้อมูล ระบบจะพามาที่หน้า <code>client/src/pages/MedDetailPage.tsx</code> ผ่าน Dynamic Route <code>/med/:id</code> โดยแบ่งการทำงานออกเป็นส่วนๆ ดังนี้:
+    </p>
+    <ul>
+      <li><strong>การดึงข้อมูลแบบรวดเร็ว:</strong> ใช้ <code>useParams</code> ดึงรหัสยาไปเรียก Hook <code>useMedicationDetail(id)</code> ซึ่งมีความพิเศษคือใช้ <code>initialData</code> ดึงข้อมูลจาก Cache ของหน้าแรกมาแสดงทันทีโดยไม่ต้องรอโหลดใหม่</li>
+      <li><strong>การออกแบบ Layout:</strong> แบ่งการแสดงผลเป็น 2 คอลัมน์แบบ Responsive
+        <ul>
+          <li><strong>ด้านซ้าย:</strong> แสดงรูปภาพยา, ปุ่มเพิ่มลงกระเป๋ายาที่เชื่อมกับ <code>toggleMyKit</code> และป้ายระดับความปลอดภัยในหญิงตั้งครรภ์ (<code>pregnancyCategory</code>)</li>
+          <li><strong>ด้านขวา:</strong> แสดงขนาดและวิธีใช้, ข้อบ่งใช้, ผลข้างเคียง, คำเตือน และรายการยาที่ควรระวังการใช้ร่วมกันครับ</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
 
-  <!-- Main Content Container -->
-  <main class="mx-auto max-w-4xl px-3.5 py-6 sm:px-6 sm:py-12 lg:px-8">
-    <div class="space-y-5 sm:space-y-8">
-
-      <!-- =====================================================================
-           SECTION 1: # Intro (Project Name: Suvarnabhumi Seamless Flow)
-      ====================================================================== -->
-      <div id="sec-intro" class="section-card overflow-hidden p-5 sm:p-9">
-        <!-- Top Runway Accent Line -->
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 sm:mb-6 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 sm:text-xs">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400 animate-pulse"></span>
-            SECTION 01 // OVERVIEW
-          </span>
-          <div class="h-1 w-20 rounded-full runway-bar opacity-70 sm:w-24"></div>
-        </div>
-
-        <h1 class="mb-4 text-2xl font-extrabold leading-tight tracking-tight text-white sm:mb-5 sm:text-3xl lg:text-4xl">
-          Intro (Project Name: <span class="bg-gradient-to-r from-sky-300 via-cyan-200 to-amber-200 bg-clip-text text-transparent">Suvarnabhumi Seamless Flow</span>)
-        </h1>
-
-        <div class="space-y-3.5 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>Good morning everyone, and thank you for being here today.</p>
-          <p>My name is <span class="inline-block rounded-md border border-sky-400/30 bg-sky-500/15 px-2 py-0.5 font-mono text-xs font-medium text-sky-200 sm:text-sm">[Your Name]</span>, and today I am proud to introduce my community improvement project called Suvarnabhumi Seamless Flow.</p>
-          <p>This project aims to solve traffic congestion and improve passenger convenience at Suvarnabhumi Airport, which is Thailand's main international gateway.</p>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 2: # The problem you want to solve
-      ====================================================================== -->
-      <div id="sec-problem" class="section-card accent-amber p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1 font-mono text-[11px] font-medium text-amber-300 sm:text-xs">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
-            SECTION 02 // CHALLENGE ANALYSIS
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">GATEWAY CONGESTION</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          The problem you want to solve
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>Every day, thousands of travelers, taxi drivers, and families pass through Suvarnabhumi Airport, creating three major bottlenecks:</p>
-
-          <div class="space-y-3">
-            <div class="rounded-xl border border-amber-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-amber-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-amber-400/30 bg-amber-400/15 font-mono text-xs font-bold text-amber-300">1</span>
-                <span>Airport access road congestion</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                During peak hours, the main access roads leading into the airport suffer from severe traffic jams and heavy bottlenecks, delaying travelers before they even reach the terminal.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-amber-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-amber-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-amber-400/30 bg-amber-400/15 font-mono text-xs font-bold text-amber-300">2</span>
-                <span>Disorganized pick-up & drop-off zones</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Many cars stop in the wrong lanes, double-park, or circle the terminal repeatedly while waiting to pick up family members, blocking traffic flow along the curbside.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-amber-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-amber-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-amber-400/30 bg-amber-400/15 font-mono text-xs font-bold text-amber-300">3</span>
-                <span>Long reception hall queue lines</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Inside the terminal, the reception halls suffer from long, slow-moving queue lines at receptionist desks and counters, creating heavy crowding and making it difficult for passengers and receptionists to process requests smoothly.
-              </p>
-            </div>
-          </div>
-
-          <p>As a result, many passengers feel stressed, wait a long time to find their rides, or even miss their flights—creating a negative first impression for international tourists visiting Thailand.</p>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 3: # The main activities intro
-      ====================================================================== -->
-      <div id="sec-activities" class="section-card p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 font-mono text-[11px] font-medium text-cyan-300 sm:text-xs">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400"></span>
-            SECTION 03 // STRATEGIC PILLARS
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">3 CORE SOLUTIONS</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          The main activities intro
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>To solve these problems practically, my project introduces three main activities.</p>
-
-          <div class="space-y-3">
-            <div class="rounded-xl border border-cyan-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>First, it will install large, clear signs and deploy trained staff to manage traffic outside the terminal.</p>
-            </div>
-
-            <div class="rounded-xl border border-cyan-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>Second, it will streamline receptionist queue lines in the reception halls using smart queue management, dedicated waiting zones, and self-service kiosks.</p>
-            </div>
-
-            <div class="rounded-xl border border-cyan-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>Third, it will launch a live-tracking mobile application for taxis and families to find each other quickly.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 4: # Main activity 1 (In detail)
-      ====================================================================== -->
-      <div id="sec-activity-1" class="section-card p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 sm:text-xs">
-            <span class="font-bold text-sky-400">01</span> // CURBSIDE & ROADWAYS
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">OUTSIDE TERMINAL</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          Main activity 1 (In detail)
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>The first main activity focuses on clear signage and active traffic management outside the airport through two key components:</p>
-
-          <div class="space-y-3">
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-sky-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-sky-400/30 bg-sky-400/15 font-mono text-xs font-bold text-sky-300">1</span>
-                <span>Sign</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Install large, bright LED signs in both Thai and English along every access road and drop-off lane, using clear color codes and big gate numbers so drivers can spot their lane from a distance.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-sky-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-sky-400/30 bg-sky-400/15 font-mono text-xs font-bold text-sky-300">2</span>
-                <span>Staff</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Station trained airport workers and traffic marshals at all busy pick-up and drop-off points to direct cars into the right lanes, prevent illegal parking, keep traffic moving smoothly during rush hours, and give quick directions to confused travelers and tourists.
-              </p>
-            </div>
-          </div>
-
-          <p>By combining highly visible signs with active staff on the ground, we can stop traffic bottlenecks before they start.</p>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 5: # Main activity 2 (In detail)
-      ====================================================================== -->
-      <div id="sec-activity-2" class="section-card p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 sm:text-xs">
-            <span class="font-bold text-sky-400">02</span> // RECEPTION & QUEUE FLOW
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">TERMINAL INTERIOR</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          Main activity 2 (In detail)
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>The second main activity clears long receptionist queue lines in the reception hall using digital queue tickets, dedicated waiting zones, and self-service kiosks so receptionists can serve passengers faster without crowding.</p>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 6: # Main activity 3 (In detail)
-      ====================================================================== -->
-      <div id="sec-activity-3" class="section-card p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 font-mono text-[11px] font-medium text-sky-300 sm:text-xs">
-            <span class="font-bold text-sky-400">03</span> // DIGITAL GPS DISPATCH
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">SEAMLESS FLOW APP</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          Main activity 3 (In detail)
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>The third main activity is the Seamless Flow App, a smart mobile application designed for both taxi drivers and private families.</p>
-
-          <div class="space-y-3">
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>Families and travelers can easily install the app and link their accounts before the flight arrives.</p>
-            </div>
-
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>Once connected, the app uses real-time GPS to track the exact location of both the passenger and the family car.</p>
-            </div>
-
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>Family members can see when the traveler exits customs and which gate number they are standing at.</p>
-            </div>
-
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>At the same time, travelers can check how close their car is and meet their family at the curb in no time.</p>
-            </div>
-
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>For public taxis, the app runs a smart digital queue so drivers can wait in a holding area instead of blocking terminal roads.</p>
-            </div>
-
-            <div class="rounded-xl border border-sky-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>When a passenger is ready, the app guides the taxi straight to the passenger's gate number.</p>
-            </div>
-          </div>
-
-          <p>This removes guesswork, reduces waiting time, and stops endless phone calls trying to locate each other.</p>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 7: # The schedule or steps
-      ====================================================================== -->
-      <div id="sec-schedule" class="section-card p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-400/10 px-3 py-1 font-mono text-[11px] font-medium text-indigo-300 sm:text-xs">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400"></span>
-            SECTION 07 // EXECUTION TIMELINE
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">3-MONTH ROLLOUT</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          The schedule or steps
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>To put this plan into action, I created a clear three-month schedule.</p>
-
-          <div class="space-y-3">
-            <div class="rounded-xl border border-indigo-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>In month one, the team will survey bottleneck areas, design the large signs, develop the mobile app, and train airport staff.</p>
-            </div>
-
-            <div class="rounded-xl border border-indigo-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>In month two, the team will install the signs and kiosks, set up the waiting zones, and test the app with volunteer drivers and travelers.</p>
-            </div>
-
-            <div class="rounded-xl border border-indigo-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <p>In month three, the full system will launch across the airport and gather user feedback for ongoing improvements.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- =====================================================================
-           SECTION 8: # The benefits of the project
-      ====================================================================== -->
-      <div id="sec-benefits" class="section-card accent-emerald p-5 sm:p-9">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-          <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300 sm:text-xs">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-            SECTION 08 // COMMUNITY IMPACT & CONCLUSION
-          </span>
-          <span class="font-mono text-[11px] text-slate-500 sm:text-xs">END OF BRIEFING</span>
-        </div>
-
-        <h2 class="mb-4 text-xl font-bold tracking-tight text-white sm:mb-5 sm:text-2xl">
-          The benefits of the project
-        </h2>
-
-        <div class="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-[1.0625rem]">
-          <p>Finally, this project delivers four key benefits to everyone in the community:</p>
-
-          <div class="space-y-3">
-            <div class="rounded-xl border border-emerald-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-emerald-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-emerald-400/30 bg-emerald-400/15 font-mono text-xs font-bold text-emerald-300">1</span>
-                <span>Traveler convenience</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Travelers enjoy shorter queue lines at reception halls, clearer signage that lowers stress and confusion, and faster airport navigation without worrying about missing their flights.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-emerald-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-emerald-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-emerald-400/30 bg-emerald-400/15 font-mono text-xs font-bold text-emerald-300">2</span>
-                <span>Airport efficiency</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Streamlined queue flow reduces crowding inside reception halls, relieves workload pressure on receptionists, and increases overall terminal throughput.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-emerald-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-emerald-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-emerald-400/30 bg-emerald-400/15 font-mono text-xs font-bold text-emerald-300">3</span>
-                <span>Traffic management</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Eliminates illegal parking and repetitive terminal circling, creating smoother vehicle flow at pick-up and drop-off zones while reducing congestion on airport access roads and saving fuel.
-              </p>
-            </div>
-
-            <div class="rounded-xl border border-emerald-400/15 bg-slate-900/50 p-3.5 sm:p-4">
-              <h3 class="mb-1 flex items-center gap-2.5 font-semibold text-emerald-200">
-                <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-emerald-400/30 bg-emerald-400/15 font-mono text-xs font-bold text-emerald-300">4</span>
-                <span>Economic & community impact</span>
-              </h3>
-              <p class="pl-8.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Enhances Thailand's international image, improves the daily experience for both tourists and locals, and creates a more organized and welcoming gateway at a fraction of the cost of building new roads.
-              </p>
-            </div>
-          </div>
-
-          <p class="pt-2 font-medium text-white">Thank you very much for your attention.</p>
-          <p class="font-medium text-sky-300">I am now happy to answer any questions you may have.</p>
-        </div>
-      </div>
-
-    </div>
-  </main>
-
-  <!-- Minimalist Footer -->
-  <footer class="border-t border-slate-800/70 py-6 text-center sm:py-8">
-    <div class="mx-auto max-w-4xl px-4">
-      <div class="mx-auto mb-3 h-0.5 w-20 rounded-full runway-bar opacity-50"></div>
-      <p class="font-mono text-[11px] text-slate-500 sm:text-xs">
-        SUVARNABHUMI SEAMLESS FLOW // COMMUNITY IMPROVEMENT PROJECT
-      </p>
-    </div>
-  </footer>
+  <!-- ส่วนที่ 3: หน้าเช็กปฏิกิริยาของยา -->
+  <div class="card">
+    <div class="action-cue">🎬 คลิกไปที่เมนู "เช็กยา"</div>
+    <h2>3. หน้าตรวจสอบปฏิกิริยาระหว่างยา (<code>client/src/pages/InteractionCheckerPage.tsx</code>)</h2>
+    <p>
+      ต่อมาคือหน้าตรวจสอบปฏิกิริยาระหว่างยา ในไฟล์ <code>client/src/pages/InteractionCheckerPage.tsx</code> ครับ/ค่ะ:
+    </p>
+    <ul>
+      <li><strong>การเลือกยา:</strong> นำรายการยาทั้งหมดมาใส่ใน Dropdown 2 ช่องให้ผู้ใช้เลือก</li>
+      <li><strong>การประมวลผล:</strong> เมื่อกดปุ่มตรวจสอบ ฟังก์ชัน <code>checkInteraction</code> จะเรียก <code>checkInteractionApi(med1Id, med2Id)</code> ส่งข้อมูลแบบ <code>POST</code> ไปที่ <code>/api/interactions/check</code></li>
+      <li><strong>การแสดงผลแจ้งเตือน:</strong> นำสถานะที่ได้มาแสดงผลเป็นกล่อง Alert 3 สี พร้อมคำอธิบายทางเภสัชวิทยาครับ:
+        <ul>
+          <li><span class="badge badge-safe">สีเขียว (safe)</span> สามารถทานร่วมกันได้</li>
+          <li><span class="badge badge-warning">สีเหลือง (warning)</span> ควรระมัดระวัง</li>
+          <li><span class="badge badge-danger">สีแดง (danger)</span> ห้ามทานร่วมกันเด็ดขาด</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
 
 </body>
 </html>
+
